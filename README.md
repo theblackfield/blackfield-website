@@ -20,4 +20,4 @@ After changing `build.py`, regenerate the pages (do not edit the `.html` files b
     git commit -m "Describe the change"
     git push
 
-GitHub Pages serves the `main` branch and refreshes within a few minutes.
+Cloudflare deploys the `main` branch to theblackfield.com (see `wrangler.jsonc`).

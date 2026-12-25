@@ -1,0 +1,6 @@
+{
+  // Cloudflare Worker that serves theblackfield.com from this folder
+  "name": "blackfield",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "." }
+}

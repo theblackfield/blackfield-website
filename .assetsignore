@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.nojekyll
+wrangler.jsonc
+.wrangler
+node_modules
+build.py
+README.md
+__pycache__
+.DS_Store
