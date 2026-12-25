@@ -1,7 +1,9 @@
 """Builds the static Blackfield site. Edit the content here, then run: python3 build.py"""
+from html import escape, unescape
 import json, pathlib
 
 OUT = pathlib.Path(__file__).parent
+SITE = "https://theblackfield.com"
 EMAIL = "info@theblackfield.com"   # TODO: confirm this mailbox exists before publishing
 TAGLINE = "The Future of Investment"
 ADDRESS = "Office 52-902, National General<br>Insurance Co. building<br>Port Saeed, Deira<br>Dubai, United Arab Emirates"
@@ -347,6 +349,14 @@ page("terms", "Terms of use", "Terms for using this website.",
 data = f"<script>window.EMAIL={json.dumps(EMAIL)};window.PAGES={json.dumps(SEARCH)}</script>"
 for slug, title, desc, body in PAGES:
     full = f"Blackfield | {TAGLINE}" if slug == "index" else f"{title} | Blackfield"
+    # link previews (WhatsApp, LinkedIn, X) read these from the served HTML
+    url = SITE + "/" + ("" if slug == "index" else slug)
+    share = "\n".join(f'<meta {k}="{n}" content="{escape(unescape(v))}">' for k, n, v in [
+        ("property", "og:title", full), ("property", "og:description", desc), ("property", "og:url", url),
+        ("property", "og:type", "website"), ("property", "og:site_name", "Blackfield"),
+        ("property", "og:image", SITE + "/assets/img/share-preview.png"),
+        ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+        ("property", "og:image:alt", "Blackfield logo"), ("name", "twitter:card", "summary_large_image")])
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -354,6 +364,7 @@ for slug, title, desc, body in PAGES:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
 <meta name="description" content="{desc}">
+{share}
 <link rel="icon" href="assets/monogram-white.svg" type="image/svg+xml">
 <script>(function(){{var d=document.documentElement,t;try{{t=localStorage.getItem("bf-theme")}}catch(e){{}}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.classList.add("js")}})()</script>
 <link rel="stylesheet" href="assets/styles.css">
